@@ -63,6 +63,18 @@ TABLES = {
             ("expected", "čekáno", "r"), ("status", "stav", "l"), ("note", "co to znamená", "l"),
         ],
     },
+    "prodejni_akce": {
+        "title": "Prodejní akce",
+        "order": "priority, revenue_at_risk DESC, stock_value DESC",
+        "search": ["code", "title", "action", "reason"],
+        "columns": [
+            ("priority", "priorita", "r"), ("action", "akce", "l"), ("code", "kód", "l"),
+            ("title", "název", "l"), ("units_90d", "ks/90 dní", "r"),
+            ("cover_days", "pokrytí dní", "r"), ("stock", "sklad", "r"),
+            ("stock_value", "kapitál Kč", "r"), ("revenue_at_risk", "riziko Kč/měs", "r"),
+            ("margin_pct", "marže %", "r"), ("reason", "důvod", "l"),
+        ],
+    },
     "produkt_skore": {
         "title": "Zdraví produktů",
         "order": "rank",
