@@ -63,6 +63,16 @@ TABLES = {
             ("expected", "čekáno", "r"), ("status", "stav", "l"), ("note", "co to znamená", "l"),
         ],
     },
+    "clanek": {
+        "title": "Články (Advisor)",
+        "order": "published DESC",
+        "search": ["title", "h1", "url"],
+        "columns": [
+            ("published", "publikováno", "l"), ("title", "titulek", "l"),
+            ("words", "slov", "r"), ("product_links", "odkazů na produkt", "r"),
+            ("category_links", "odkazů na kategorii", "r"), ("has_faq", "FAQ", "r"),
+        ],
+    },
     "sklad_snapshot": {
         "title": "Snímky skladu",
         "order": "snapshot_date DESC, code",
