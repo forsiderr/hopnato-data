@@ -27,8 +27,8 @@ app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
 async def basic_auth(request: Request, call_next):
     if not (config.APP_USER and config.APP_PASSWORD):
         return await call_next(request)          # auth vypnutá = lokální režim
-    if request.url.path.startswith("/api/sync"):  # sync má vlastní token
-        return await call_next(request)
+    if request.url.path.startswith("/api/sync") or request.url.path == "/healthz":
+        return await call_next(request)           # sync má vlastní token, healthcheck je bez auth
     header = request.headers.get("authorization", "")
     if header.startswith("Basic "):
         try:
