@@ -1,0 +1,98 @@
+"""Registry tabulek — jediné místo, kde se přidává nová tabulka do appky.
+
+Nová tabulka = jeden slovník v TABLES. Nic dalšího se neupravuje:
+API, filtry, stránkování i UI se řídí tímto registrem.
+"""
+
+# align: l = vlevo, r = vpravo (čísla)
+TABLES = {
+    "produkt": {
+        "title": "Produkty",
+        "order": "code",
+        "search": ["code", "title", "primary_category", "manufacturer"],
+        "columns": [
+            ("code", "kód", "l"), ("title", "název", "l"), ("availability", "dostupnost", "l"),
+            ("stock", "sklad", "r"), ("price_with_vat", "cena", "r"),
+            ("purchase_price", "nákupka", "r"), ("primary_category", "kategorie", "l"),
+            ("n_images", "fotek", "r"), ("desc_len", "popis znaků", "r"),
+        ],
+    },
+    "objednavka": {
+        "title": "Objednávky",
+        "order": "date DESC",
+        "search": ["order_code", "status", "payment_name", "shipping_name"],
+        "columns": [
+            ("order_code", "objednávka", "l"), ("date", "datum", "l"), ("status", "stav", "l"),
+            ("total_with_vat", "celkem", "r"), ("shipping", "doprava", "r"),
+            ("payment_name", "platba", "l"), ("n_items", "položek", "r"), ("vouchers", "voucher", "l"),
+        ],
+    },
+    "polozka": {
+        "title": "Položky",
+        "order": "date DESC, id DESC",
+        "search": ["order_code", "product_code", "title"],
+        "columns": [
+            ("date", "datum", "l"), ("order_code", "objednávka", "l"), ("base_code", "kód", "l"),
+            ("title", "produkt", "l"), ("quantity", "ks", "r"),
+            ("price_with_vat", "cena", "r"), ("availability_at_order", "dostupnost při nákupu", "l"),
+        ],
+    },
+    "web_check": {
+        "title": "Kontrola webu",
+        "order": "url",
+        "search": ["url", "page_availability"],
+        "columns": [
+            ("url", "URL", "l"), ("http_status", "HTTP", "r"), ("page_price", "cena na stránce", "r"),
+            ("page_availability", "dostupnost", "l"), ("has_ldjson", "JSON-LD", "r"),
+            ("title_len", "title", "r"), ("meta_desc_len", "meta popis", "r"),
+        ],
+    },
+    "sitemap_url": {
+        "title": "Sitemapa",
+        "order": "kind, url",
+        "search": ["url", "kind"],
+        "columns": [("url", "URL", "l"), ("kind", "typ", "l"), ("lastmod", "lastmod", "l")],
+    },
+    "kvalita": {
+        "title": "Kontroly",
+        "order": "status DESC, check_name",
+        "search": ["check_name", "status", "note"],
+        "columns": [
+            ("check_name", "kontrola", "l"), ("value", "hodnota", "r"),
+            ("expected", "čekáno", "r"), ("status", "stav", "l"), ("note", "co to znamená", "l"),
+        ],
+    },
+    "sklad_snapshot": {
+        "title": "Snímky skladu",
+        "order": "snapshot_date DESC, code",
+        "search": ["code", "availability"],
+        "columns": [
+            ("snapshot_date", "den", "l"), ("code", "kód", "l"),
+            ("stock", "sklad", "r"), ("availability", "dostupnost", "l"),
+        ],
+    },
+    "cenova_zmena": {
+        "title": "Změny cen",
+        "order": "changed_at DESC",
+        "search": ["code", "field"],
+        "columns": [
+            ("changed_at", "kdy", "l"), ("code", "kód", "l"), ("field", "pole", "l"),
+            ("old_value", "staré", "r"), ("new_value", "nové", "r"),
+        ],
+    },
+    "clanek": {
+        "title": "Články",
+        "order": "published DESC",
+        "search": ["title", "url"],
+        "columns": [("url", "URL", "l"), ("title", "titulek", "l"), ("published", "publikováno", "l")],
+    },
+}
+
+
+def spec(name: str):
+    return TABLES.get(name)
+
+
+def column_names(name: str):
+    s = spec(name)
+    return [c[0] for c in s["columns"]] if s else []

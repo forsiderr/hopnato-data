@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopnato · datová dílna</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Hopnato · datová dílna</h1>
+      <div class="sub" id="sub">načítám stav dat…</div>
+    </div>
+    <div class="row">
+      <span class="pill mut" id="fresh">—</span>
+      <button class="btn" id="reload" title="znovu načíst data">Obnovit</button>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <div class="sechead"><h2>Kontroly kvality</h2><span class="hint" id="checks-hint"></span></div>
+    <div class="panel"><div class="scroll short"><table id="checks"><thead></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Prohlížeč dat</h2><span class="hint" id="meta"></span></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="row tools">
+      <input type="search" id="q" placeholder="filtrovat (hledá ve vybraných sloupcích)…">
+      <select id="size">
+        <option value="50">50 řádků</option>
+        <option value="100" selected>100 řádků</option>
+        <option value="250">250 řádků</option>
+      </select>
+      <button class="btn" id="prev">←</button>
+      <button class="btn" id="next">→</button>
+      <span class="hint" id="pager"></span>
+    </div>
+    <div class="panel"><div class="scroll"><table id="grid"><thead></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <footer class="foot">
+    <span>Data se čtou živě z databáze, aplikace do ní nezapisuje. Aktualizace dat = ingest v Hermesu.</span>
+  </footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
