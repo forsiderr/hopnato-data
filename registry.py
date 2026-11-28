@@ -65,7 +65,7 @@ TABLES = {
     },
     "doplneni": {
         "title": "Doplňování",
-        "order": "urgency, revenue_12m DESC",
+        "order": "CASE urgency WHEN 'vyprodáno' THEN 1 WHEN 'dojde dřív než dorazí' THEN 2 WHEN 'objednat' THEN 3 ELSE 4 END, revenue_12m DESC",
         "search": ["code", "title", "urgency"],
         "columns": [
             ("code", "kód", "l"), ("title", "název", "l"), ("urgency", "stav", "l"),
