@@ -63,6 +63,17 @@ TABLES = {
             ("expected", "čekáno", "r"), ("status", "stav", "l"), ("note", "co to znamená", "l"),
         ],
     },
+    "doplneni": {
+        "title": "Doplňování",
+        "order": "urgency, revenue_12m DESC",
+        "search": ["code", "title", "urgency"],
+        "columns": [
+            ("code", "kód", "l"), ("title", "název", "l"), ("urgency", "stav", "l"),
+            ("stock", "sklad", "r"), ("cover_days", "pokrytí dní", "r"),
+            ("velocity_day", "ks/den", "r"), ("order_qty", "objednat ks", "r"),
+            ("order_value", "nákup Kč", "r"), ("revenue_12m", "obrat 12m", "r"),
+        ],
+    },
     "prodejni_akce": {
         "title": "Prodejní akce",
         "order": "priority, revenue_at_risk DESC, stock_value DESC",
