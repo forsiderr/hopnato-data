@@ -63,6 +63,19 @@ TABLES = {
             ("expected", "čekáno", "r"), ("status", "stav", "l"), ("note", "co to znamená", "l"),
         ],
     },
+    "produkt_skore": {
+        "title": "Zdraví produktů",
+        "order": "rank",
+        "search": ["code", "title", "grade", "flags"],
+        "columns": [
+            ("rank", "pořadí", "r"), ("code", "kód", "l"), ("title", "název", "l"),
+            ("grade", "stupeň", "l"), ("score", "skóre", "r"),
+            ("s_availability", "dostupnost", "r"), ("s_content", "obsah", "r"),
+            ("s_pricing", "ceny", "r"), ("s_performance", "výkon", "r"),
+            ("revenue_12m", "obrat 12m", "r"), ("margin_pct", "marže %", "r"),
+            ("flags", "problémy", "l"),
+        ],
+    },
     "clanek": {
         "title": "Články (Advisor)",
         "order": "published DESC",

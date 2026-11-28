@@ -79,7 +79,8 @@ def latest_checks() -> list[dict]:
     with connect() as conn:
         cur = conn.cursor()
         rows = cur.execute(
-            """SELECT check_name, value, expected, status, note, checked_at FROM kvalita
-               WHERE checked_at=(SELECT MAX(checked_at) FROM kvalita)
-               ORDER BY status DESC, check_name""").fetchall()
+            """SELECT k.check_name, k.value, k.expected, k.status, k.note, k.checked_at
+               FROM kvalita k
+               WHERE k.checked_at = (SELECT MAX(checked_at) FROM kvalita x WHERE x.check_name = k.check_name)
+               ORDER BY k.status DESC, k.check_name""").fetchall()
     return [dict(r) for r in rows]
