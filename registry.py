@@ -9,9 +9,10 @@ TABLES = {
     "produkt": {
         "title": "Produkty",
         "order": "code",
-        "search": ["code", "title", "primary_category", "manufacturer"],
+        "search": ["code", "title", "primary_category", "manufacturer", "segment"],
         "columns": [
-            ("code", "kód", "l"), ("title", "název", "l"), ("availability", "dostupnost", "l"),
+            ("code", "kód", "l"), ("title", "název", "l"), ("segment", "segment", "l"),
+            ("availability_effective", "dostupnost", "l"),
             ("stock", "sklad", "r"), ("price_with_vat", "cena", "r"),
             ("purchase_price", "nákupka", "r"), ("primary_category", "kategorie", "l"),
             ("n_images", "fotek", "r"), ("desc_len", "popis znaků", "r"),
@@ -34,7 +35,7 @@ TABLES = {
         "columns": [
             ("date", "datum", "l"), ("order_code", "objednávka", "l"), ("base_code", "kód", "l"),
             ("title", "produkt", "l"), ("quantity", "ks", "r"),
-            ("price_with_vat", "cena", "r"), ("availability_at_order", "dostupnost při nákupu", "l"),
+            ("price_with_vat", "cena", "r"),
         ],
     },
     "web_check": {
@@ -79,12 +80,6 @@ TABLES = {
             ("changed_at", "kdy", "l"), ("code", "kód", "l"), ("field", "pole", "l"),
             ("old_value", "staré", "r"), ("new_value", "nové", "r"),
         ],
-    },
-    "clanek": {
-        "title": "Články",
-        "order": "published DESC",
-        "search": ["title", "url"],
-        "columns": [("url", "URL", "l"), ("title", "titulek", "l"), ("published", "publikováno", "l")],
     },
 }
 
