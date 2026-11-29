@@ -49,9 +49,12 @@ async def upload(request: Request, x_sync_token: str | None = Header(default=Non
     tmp.write_bytes(data)
     try:
         conn = sqlite3.connect(f"file:{tmp}?mode=ro", uri=True)
-        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        if "produkt" not in tables:
-            raise HTTPException(status_code=400, detail="v souboru chybí tabulka produkt")
+        objects = {r[0] for r in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type IN ('table','view')")}
+        if "produkt" not in objects:
+            raise HTTPException(status_code=400, detail="v souboru chybí produkt (tabulka nebo view)")
+        if any(name.startswith("stg_") or name == "beh" for name in objects):
+            raise HTTPException(status_code=400, detail="soubor obsahuje stg_ nebo beh, to sem nepatří")
         count = conn.execute("SELECT COUNT(*) FROM produkt").fetchone()[0]
         conn.close()
     except sqlite3.DatabaseError as e:

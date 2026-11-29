@@ -9,13 +9,14 @@ TABLES = {
     "produkt": {
         "title": "Produkty",
         "order": "code",
-        "search": ["code", "title", "primary_category", "manufacturer", "segment"],
+        "search": ["code", "title", "primary_category", "manufacturer"],
         "columns": [
-            ("code", "kód", "l"), ("title", "název", "l"), ("segment", "segment", "l"),
+            ("code", "kód", "l"), ("title", "název", "l"),
             ("availability_effective", "dostupnost", "l"),
             ("stock", "sklad", "r"), ("price_with_vat", "cena", "r"),
             ("purchase_price", "nákupka", "r"), ("primary_category", "kategorie", "l"),
             ("n_images", "fotek", "r"), ("desc_len", "popis znaků", "r"),
+            ("margin_pct", "marže %", "r"),
         ],
     },
     "objednavka": {
