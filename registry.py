@@ -85,6 +85,27 @@ TABLES = {
             ("position", "pozice", "r"),
         ],
     },
+    "sklik_kampan_den": {
+        "title": "Sklik kampaně",
+        "order": "date DESC, cost_czk DESC",
+        "search": ["campaign_name", "campaign_type", "date"],
+        "columns": [
+            ("date", "den", "l"), ("campaign_name", "kampaň", "l"), ("campaign_type", "typ", "l"),
+            ("impressions", "zobrazení", "r"), ("clicks", "prokliky", "r"),
+            ("cost_czk", "útrata Kč", "r"), ("cpc_czk", "CPC Kč", "r"),
+            ("conversions", "konverze", "r"), ("pno", "PNO", "r"),
+        ],
+    },
+    "zbozi_den": {
+        "title": "Zboží.cz",
+        "order": "date DESC",
+        "search": ["date"],
+        "columns": [
+            ("date", "den", "l"), ("impressions", "zobrazení", "r"), ("clicks", "prokliky", "r"),
+            ("cost_czk", "útrata Kč", "r"), ("ctr_pct", "CTR %", "r"), ("cpc_czk", "CPC Kč", "r"),
+            ("conversions", "konverze", "r"), ("items_sold", "prodáno ks", "r"),
+        ],
+    },
     "kvalita": {
         "title": "Kontroly",
         "order": "status DESC, check_name",
