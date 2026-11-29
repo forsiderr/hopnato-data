@@ -168,6 +168,15 @@ TABLES = {
             ("conversions", "konverze", "r"), ("conversion_value_czk", "hodnota Kč", "r"),
         ],
     },
+    "kanaly_den": {
+        "title": "Kanály denně",
+        "order": "date DESC, kanal, metrika",
+        "search": ["kanal", "metrika", "date"],
+        "columns": [
+            ("date", "den", "l"), ("kanal", "kanál", "l"), ("metrika", "metrika", "l"),
+            ("hodnota", "hodnota", "r"),
+        ],
+    },
     "kvalita": {
         "title": "Kontroly",
         "order": "status DESC, check_name",
