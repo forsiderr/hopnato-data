@@ -119,15 +119,6 @@ TABLES = {
             ("stock", "sklad", "r"), ("availability", "dostupnost", "l"),
         ],
     },
-    "cenova_zmena": {
-        "title": "Změny cen",
-        "order": "changed_at DESC",
-        "search": ["code", "field"],
-        "columns": [
-            ("changed_at", "kdy", "l"), ("code", "kód", "l"), ("field", "pole", "l"),
-            ("old_value", "staré", "r"), ("new_value", "nové", "r"),
-        ],
-    },
 }
 
 
