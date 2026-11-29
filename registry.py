@@ -157,6 +157,17 @@ TABLES = {
             ("clicks", "prokliky", "r"), ("ctr_pct", "CTR %", "r"),
         ],
     },
+    "ads_kampan_den": {
+        "title": "Google Ads",
+        "order": "date DESC, cost_czk DESC",
+        "search": ["campaign_name", "channel_type", "date"],
+        "columns": [
+            ("date", "den", "l"), ("campaign_name", "kampaň", "l"), ("channel_type", "typ", "l"),
+            ("impressions", "zobrazení", "r"), ("clicks", "prokliky", "r"),
+            ("cost_czk", "útrata Kč", "r"), ("cpc_czk", "CPC Kč", "r"),
+            ("conversions", "konverze", "r"), ("conversion_value_czk", "hodnota Kč", "r"),
+        ],
+    },
     "kvalita": {
         "title": "Kontroly",
         "order": "status DESC, check_name",
