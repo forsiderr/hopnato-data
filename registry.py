@@ -168,6 +168,16 @@ TABLES = {
             ("conversions", "konverze", "r"), ("conversion_value_czk", "hodnota Kč", "r"),
         ],
     },
+    "heureka_den": {
+        "title": "Heureka denně",
+        "order": "date DESC",
+        "search": ["date"],
+        "columns": [
+            ("date", "den", "l"), ("visits", "návštěvy", "r"),
+            ("visits_bidded", "z toho přihozené", "r"), ("orders", "objednávky", "r"),
+            ("cost_czk", "náklady Kč", "r"), ("revenue_czk", "obrat Kč", "r"),
+        ],
+    },
     "kanaly_den": {
         "title": "Kanály denně",
         "order": "date DESC, kanal, metrika",
