@@ -137,6 +137,26 @@ TABLES = {
             ("top11_20", "11.–20.", "r"), ("top21plus", "21.+", "r"),
         ],
     },
+    "merchant_produkt": {
+        "title": "Merchant produkty",
+        "order": "shopping_approved, offer_id",
+        "search": ["offer_id", "issues", "disapproved_contexts"],
+        "columns": [
+            ("offer_id", "offer", "l"), ("shopping_approved", "Shopping", "r"),
+            ("free_listings_approved", "Free listings", "r"),
+            ("demand_gen_approved", "Demand Gen", "r"),
+            ("disapproved_contexts", "zamítnuto pro", "l"), ("issues", "problémy", "l"),
+        ],
+    },
+    "merchant_vykon": {
+        "title": "Merchant výkon",
+        "order": "date DESC, impressions DESC",
+        "search": ["offer_id", "date"],
+        "columns": [
+            ("date", "den", "l"), ("offer_id", "offer", "l"), ("impressions", "zobrazení", "r"),
+            ("clicks", "prokliky", "r"), ("ctr_pct", "CTR %", "r"),
+        ],
+    },
     "kvalita": {
         "title": "Kontroly",
         "order": "status DESC, check_name",
