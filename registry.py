@@ -55,6 +55,36 @@ TABLES = {
         "search": ["url", "kind"],
         "columns": [("url", "URL", "l"), ("kind", "typ", "l"), ("lastmod", "lastmod", "l")],
     },
+    "ga4_den": {
+        "title": "Kanály GA4",
+        "order": "date DESC, sessions DESC",
+        "search": ["date", "channel", "device"],
+        "columns": [
+            ("date", "den", "l"), ("channel", "kanál", "l"), ("device", "zařízení", "l"),
+            ("sessions", "relace", "r"), ("users", "uživatelé", "r"),
+            ("transactions", "transakce", "r"), ("revenue", "obrat", "r"),
+        ],
+    },
+    "gsc_dotaz_den": {
+        "title": "GSC dotazy",
+        "order": "date DESC, clicks DESC",
+        "search": ["query", "date"],
+        "columns": [
+            ("date", "den", "l"), ("query", "dotaz", "l"), ("clicks", "prokliky", "r"),
+            ("impressions", "zobrazení", "r"), ("ctr_pct", "CTR %", "r"),
+            ("position", "pozice", "r"),
+        ],
+    },
+    "gsc_stranka_den": {
+        "title": "GSC stránky",
+        "order": "date DESC, clicks DESC",
+        "search": ["page", "date"],
+        "columns": [
+            ("date", "den", "l"), ("page", "stránka", "l"), ("clicks", "prokliky", "r"),
+            ("impressions", "zobrazení", "r"), ("ctr_pct", "CTR %", "r"),
+            ("position", "pozice", "r"),
+        ],
+    },
     "kvalita": {
         "title": "Kontroly",
         "order": "status DESC, check_name",
