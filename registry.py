@@ -106,6 +106,37 @@ TABLES = {
             ("conversions", "konverze", "r"), ("items_sold", "prodáno ks", "r"),
         ],
     },
+    "ecomail_kampan": {
+        "title": "Ecomail kampaně",
+        "order": "sent_at DESC",
+        "search": ["title", "subject"],
+        "columns": [
+            ("sent_at", "odesláno", "l"), ("title", "kampaň", "l"),
+            ("recipients", "příjemců", "r"), ("delivered", "doručeno", "r"),
+            ("opens", "otevřeno", "r"), ("open_rate", "otevřeno %", "r"),
+            ("clicks", "prokliky", "r"), ("click_rate", "prokliky %", "r"),
+            ("conversions", "konverze", "r"), ("conversion_value", "hodnota Kč", "r"),
+        ],
+    },
+    "collabim_pozice": {
+        "title": "Collabim pozice",
+        "order": "date DESC, engine",
+        "search": ["engine", "date"],
+        "columns": [
+            ("date", "týden", "l"), ("engine", "vyhledávač", "l"),
+            ("avg_position", "průměrná pozice", "r"),
+        ],
+    },
+    "collabim_rozlozeni": {
+        "title": "Collabim rozložení",
+        "order": "date DESC, engine",
+        "search": ["engine", "date"],
+        "columns": [
+            ("date", "den", "l"), ("engine", "vyhledávač", "l"),
+            ("top3", "top 3", "r"), ("top4_10", "4.–10.", "r"),
+            ("top11_20", "11.–20.", "r"), ("top21plus", "21.+", "r"),
+        ],
+    },
     "kvalita": {
         "title": "Kontroly",
         "order": "status DESC, check_name",
