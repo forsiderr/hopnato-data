@@ -110,15 +110,6 @@ TABLES = {
             ("category_links", "odkazů na kategorii", "r"), ("has_faq", "FAQ", "r"),
         ],
     },
-    "sklad_snapshot": {
-        "title": "Snímky skladu",
-        "order": "snapshot_date DESC, code",
-        "search": ["code", "availability"],
-        "columns": [
-            ("snapshot_date", "den", "l"), ("code", "kód", "l"),
-            ("stock", "sklad", "r"), ("availability", "dostupnost", "l"),
-        ],
-    },
 }
 
 
