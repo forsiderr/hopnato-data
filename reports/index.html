@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopnato — měsíční reporty</title><style>
+:root { --ink:#14161a; --muted:#6b7280; --line:#e2e4e8; --soft:#f6f7f8;
+        --up:#0f7a3d; --down:#b42318; --accent:#14161a; }
+* { box-sizing:border-box; }
+body { margin:0; padding:32px 28px 56px; background:#fff; color:var(--ink);
+  font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  font-variant-numeric: tabular-nums; }
+.wrap { max-width: 940px; margin:0 auto; }
+header.top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px;
+  border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:26px; }
+header.top h1 { font-size:26px; margin:0 0 4px; letter-spacing:-0.02em; }
+header.top .sub { color:var(--muted); font-size:13px; }
+header.top .brand { text-align:right; font-size:12px; color:var(--muted); line-height:1.6; }
+nav.crumbs { margin-bottom:18px; font-size:13px; }
+nav.crumbs a { color:var(--muted); text-decoration:none; }
+nav.crumbs a:hover { color:var(--ink); }
+h2 { font-size:15px; text-transform:uppercase; letter-spacing:0.08em; margin:34px 0 10px;
+  padding-bottom:6px; border-bottom:1px solid var(--line); }
+h2 .note { text-transform:none; letter-spacing:0; font-weight:400; color:var(--muted);
+  font-size:12px; float:right; }
+p.lead { color:var(--muted); font-size:13px; margin:-2px 0 10px; }
+.tiles { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line);
+  border:1px solid var(--line); }
+.tile { background:#fff; padding:14px 16px; }
+.tile .k { font-size:12px; color:var(--muted); }
+.tile .v { font-size:22px; font-weight:600; letter-spacing:-0.01em; margin:2px 0 6px; }
+.tile .d { font-size:12px; color:var(--muted); }
+.tile .d span + span { margin-left:10px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th { text-align:left; font-weight:500; color:var(--muted); font-size:12px;
+  border-bottom:1px solid var(--line); padding:7px 8px; }
+td { padding:7px 8px; border-bottom:1px solid var(--soft); }
+td.n, th.n { text-align:right; }
+tr:last-child td { border-bottom:none; }
+.up { color:var(--up); } .down { color:var(--down); } .flat { color:var(--muted); }
+.muted { color:var(--muted); }
+.small { font-size:12px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.path { max-width: 100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+table.compact td:first-child { max-width: 420px; }
+table.search { table-layout: fixed; }
+table.search th:first-child, table.search td:first-child { width: 52%; }
+.chart { margin:10px 0 4px; }
+.chart svg { width:100%; height:auto; display:block; }
+.meta { margin-top:34px; padding-top:14px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:12px; }
+.meta p { margin:0 0 4px; }
+.badge { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px;
+  border:1px solid var(--line); color:var(--muted); }
+.badge.warn { border-color:#f0c36d; color:#8a5a00; background:#fff8e6; }
+.badge.ok { border-color:#bfe3cc; color:#0f7a3d; background:#f2fbf5; }
+@media print {
+  body { padding:0; font-size:11.5px; }
+  .wrap { max-width:none; }
+  h2 { break-after:avoid; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  .tiles { break-inside: avoid; }
+  table, .tiles, .chart { break-inside:avoid; }
+  nav.crumbs { display:none; }
+  .tile .v { font-size:18px; }
+}
+@page { size:A4; margin:14mm 12mm; }
+
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:14px; margin-top:18px; }
+.card { display:block; border:1px solid var(--line); padding:16px 18px; text-decoration:none; color:inherit; }
+.card:hover { border-color:var(--ink); }
+.card-h { font-size:13px; color:var(--muted); text-decoration:none; display:block; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); }
+.card-v { font-size:26px; font-weight:600; margin:6px 0 2px; }
+.card-m { font-size:13px; color:var(--muted); }
+.card-l { font-size:12px; color:var(--muted); margin-top:10px; }
+</style></head>
+<body><div class="wrap">
+<header class="top">
+  <div><h1>Hopnato — měsíční reporty</h1>
+  <div class="sub">Jeden report na měsíc, čísla z datové dílny.</div></div>
+  <div class="brand">Hopnato.cz<br>datová dílna</div>
+</header>
+<div class="cards">
+        <div class="card">
+          <a class="card-h" href="2026-10.html">říjen 2026</a>
+          <div class="card-v">89 472 Kč</div>
+          <div class="card-m">72 objednávek · hrubý zisk 46 023 Kč</div>
+          <div class="card-l"><a href="2026-10.html">HTML</a> ·
+            <a href="2026-10.pdf">PDF</a></div>
+        </div>
+        <div class="card">
+          <a class="card-h" href="2026-09.html">září 2026</a>
+          <div class="card-v">86 669 Kč</div>
+          <div class="card-m">70 objednávek · hrubý zisk 42 890 Kč</div>
+          <div class="card-l"><a href="2026-09.html">HTML</a> ·
+            <a href="2026-09.pdf">PDF</a></div>
+        </div></div>
+<div class="meta"><p>Report se generuje po skončení měsíce a po ustálení Search Console.
+Zdroj: datová dílna, tabulky stg_* v hub.db.</p></div>
+</div></body></html>

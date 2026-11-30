@@ -15,12 +15,15 @@ from . import config
 from .routers import meta, sync, tables
 
 STATIC = Path(__file__).parent / "static"
+REPORTS = Path(__file__).parent / "reports"
 
 app = FastAPI(title=config.APP_NAME, docs_url="/api/docs", openapi_url="/api/openapi.json")
 app.include_router(meta.router)
 app.include_router(tables.router)
 app.include_router(sync.router)
 app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
+if REPORTS.exists():
+    app.mount("/report", StaticFiles(directory=str(REPORTS), html=True), name="reports")
 
 
 @app.middleware("http")
